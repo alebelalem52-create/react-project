@@ -23,6 +23,11 @@ function e($value): string
     return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+function textLength(string $value): int
+{
+    return function_exists('mb_strlen') ? mb_strlen($value, 'UTF-8') : strlen($value);
+}
+
 function postText(string $key): string
 {
     $value = $_POST[$key] ?? '';
@@ -105,13 +110,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
             header('Location: index.php?page=contact', true, 303);
             exit;
         } else {
-            if (strlen($formName) < 2 || strlen($formName) > 80) {
+            if (textLength($formName) < 2 || textLength($formName) > 80) {
                 $errors['name'] = 'Enter a name between 2 and 80 characters.';
             }
-            if (strlen($formEmail) > 254 || filter_var($formEmail, FILTER_VALIDATE_EMAIL) === false) {
+            if (textLength($formEmail) > 254 || filter_var($formEmail, FILTER_VALIDATE_EMAIL) === false) {
                 $errors['email'] = 'Enter a valid email address.';
             }
-            if (strlen($formMessage) < 10 || strlen($formMessage) > 5000) {
+            if (textLength($formMessage) < 10 || textLength($formMessage) > 5000) {
                 $errors['message'] = 'Your message must be between 10 and 5,000 characters.';
             }
 
