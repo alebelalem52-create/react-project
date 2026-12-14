@@ -298,7 +298,7 @@ $activeNav = $page === 'not-found' ? '' : $page;
             <span class="contact-icon" aria-hidden="true">IG</span><strong>Instagram</strong><small>instagram.com/alex1221</small>
           </a>
           <button class="contact-card contact-copy" type="button" data-copy-email="alebelale@gmail.com" aria-label="Copy email address">
-            <span class="contact-icon" aria-hidden="true">@</span><strong>Email</strong><small>Click to copy albelale@gmail.com</small>
+            <span class="contact-icon" aria-hidden="true">@</span><strong>Email</strong><small>Click to copy alebelale@gmail.com</small>
           </button>
         </div>
         <p id="email-copy-status" class="copy-status" role="status" aria-live="polite"></p>
