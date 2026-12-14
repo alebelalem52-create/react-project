@@ -1,28 +1,35 @@
 # Desktop/Web portfolio
 
-This folder is served by PHP through `index.php`. The `page` query parameter is restricted to the built-in home, about, projects, and contact pages. Existing HTML entry files redirect to those routes.
+Each page has its own PHP file:
+
+- \`home.php\`
+- \`about.php\`
+- \`projects.php\`
+- \`contact.php\`
+
+The shared setup, navigation, and footer are in \`includes/\`. \`index.php\` routes the home page and keeps support for \`?page=home|about|projects|contact\`.
 
 ## Run locally
 
 From the repository root, start PHP's built-in development server:
 
-```sh
+\`\`\`sh
 php -S 127.0.0.1:8000 -t Desktop/Web
-```
+\`\`\`
 
-Then open `http://127.0.0.1:8000/`.
+Then open \`http://127.0.0.1:8000/\`.
 
 ## Contact form
 
-The form validates the submitted name, email, and message on the server, uses a session CSRF token and a hidden honeypot, and redirects after successful submission. It does not write messages to a database or file.
+The form validates submitted values, uses a session CSRF token, a honeypot, and a short rate limit. It sends through PHP's \`mail()\` function and does not save messages to a database or file.
 
-For delivery, configure the hosting environment with:
+Configure the hosting environment with:
 
-- `PORTFOLIO_CONTACT_TO`: the inbox that should receive messages.
-- `PORTFOLIO_CONTACT_FROM`: a sender address configured for the hosting domain.
+- \`PORTFOLIO_CONTACT_TO\`: the inbox that receives messages.
+- \`PORTFOLIO_CONTACT_FROM\`: a sender address configured for the hosting domain.
 
-The server must also have PHP's `mail()` function and an outgoing mail service configured. If these are missing, the page shows the direct email link instead. Keep mail settings in the hosting environment, not in source control.
+The server also needs an outgoing mail service. Keep mail settings in the hosting environment, not in source control.
 
-## Styling
+## Styling and theme
 
-All page styling is in `styles.css`. The theme toggle is the only separate browser script and saves the preference when local storage is available. The empty `Home.html` file is intentionally left untouched.
+All page styles are in \`styles.css\`. \`theme.js\` applies the device dark preference on first visit, saves the visitor's selection, and handles the email copy button. The empty \`Home.html\` file is intentionally untouched.
