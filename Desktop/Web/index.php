@@ -287,7 +287,7 @@ $activeNav = $page === 'not-found' ? '' : $page;
       <section class="page-heading container">
         <p class="eyebrow">Contact &amp; profiles</p>
         <h1>Find me<br><em>online.</em></h1>
-        <p class="lead">Choose a profile to open its exact address, or send a message using the form.</p>
+        <p class="lead">Click the email card to copy the address, or use the email link to open a message.</p>
       </section>
       <section class="section container">
         <div class="contact-grid" aria-label="Contact links">
@@ -297,10 +297,12 @@ $activeNav = $page === 'not-found' ? '' : $page;
           <a class="contact-card" href="https://www.instagram.com/alex1221/" target="_blank" rel="noopener noreferrer">
             <span class="contact-icon" aria-hidden="true">IG</span><strong>Instagram</strong><small>instagram.com/alex1221</small>
           </a>
-          <a class="contact-card" href="mailto:alebelale@gmail.com">
-            <span class="contact-icon" aria-hidden="true">@</span><strong>Email</strong><small>alebelale@gmail.com</small>
-          </a>
+          <button class="contact-card contact-copy" type="button" data-copy-email="alebelale@gmail.com" aria-label="Copy email address">
+            <span class="contact-icon" aria-hidden="true">@</span><strong>Email</strong><small>Click to copy albelale@gmail.com</small>
+          </button>
         </div>
+        <p id="email-copy-status" class="copy-status" role="status" aria-live="polite"></p>
+        <p class="contact-email-fallback">Or <a href="mailto:alebelale@gmail.com">open an email message</a>.</p>
 
         <div class="contact-layout" id="contact-form">
           <div>
