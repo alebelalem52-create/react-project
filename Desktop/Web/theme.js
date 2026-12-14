@@ -43,3 +43,20 @@ if (toggle) {
 }
 
 updateThemeButton();
+
+const copyEmailButton = document.querySelector("[data-copy-email]");
+const copyStatus = document.querySelector("#email-copy-status");
+
+if (copyEmailButton && copyStatus) {
+  copyEmailButton.addEventListener("click", async () => {
+    const address = copyEmailButton.dataset.copyEmail;
+    if (!address) return;
+
+    try {
+      await navigator.clipboard.writeText(address);
+      copyStatus.textContent = `Copied ${address} to clipboard.`;
+    } catch {
+      copyStatus.textContent = `Copy was blocked. The email address is ${address}.`;
+    }
+  });
+}
