@@ -24,6 +24,21 @@
   --shadow: 0 16px 45px rgb(0 0 0 / 24%);
 }
 
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #121918;
+    --surface: #1c2625;
+    --ink: #f0f3ed;
+    --muted: #b0bbb6;
+    --line: #3a4743;
+    --green: #c8ed59;
+    --blue: #a5adff;
+    --coral: #ff9a7c;
+    --shadow: 0 16px 45px rgb(0 0 0 / 24%);
+  }
+}
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
