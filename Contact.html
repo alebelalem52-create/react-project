@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Alebel Alem</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <!-- <link rel="stylesheet" href="contact.css"> -->
+   <!-- <script src="theme.js"></script> -->
+  <script src="theme.js" defer></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <a href="index.html">
+      <img class="photo" src="Alex.jpg" alt="AA">Alebel Alem
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a class="nav-button" href="contact.html" aria-current="page">Contact ↗</a>
+    </nav>
+    <button class="theme-toggle" type="button">Theme</button>
+  </header>
+
+   <main>
+    <section class="page-heading container">
+      <p class="eyebrow">Contact &amp; profiles</p>
+      <h1>Find me<br><em>online.</em></h1>
+    </section>
+
+    <section class="section container">
+      <div class="social-grid">
+        <div class="social-card">
+          <div class="social-card">
+            <span class="social-icon" aria-hidden="true">
+              <div class="contact-icons">
+                <a class="contact-item" href="https://github.com/alebelalem52-create">
+                  <i class="bi bi-github" aria-hidden="true"></i>
+                  <span>GitHub</span> 
+                   <!-- <small>spyofworlds</small> -->
+                </a>
+
+                <a class="contact-item" href="https://www.instagram.com/YOUR_INSTAGRAM_USERNAME/">
+                  <i class="bi bi-instagram" aria-hidden="true"></i>
+                  <span>Instagram</span> 
+                  <!-- <small>spyofworlds</small> -->
+                </a>
+
+                <a class="contact-item" href="mailto:alebelalem12@gmail.com">
+                  <i class="bi bi-envelope" aria-hidden="true"></i>
+                  <span>Email :</span>
+                  <small>alebelale12@gmail.com</small>
+                </a>
+              </div>
+
+            </span>
+
+          </div>
+        </div>
+    </section>
+
+    <section class="section container" id="contact-form">
+      <p class="eyebrow">Direct message</p>
+      <h2 class="section-title">Send a message or feedback.</h2>
+      <form class="contact-form" method="post" action="index.php?page=contact#contact-form" novalidate >
+        <!-- <input type="hidden" name="csrf_token" value="{$tokenVal}">
+        <div style="position:absolute;left:-9999px;" aria-hidden="true">
+          <label for="website">Website</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off"> -->
+        </div>
+    
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" placeholder="e.g. Alebel Alem" required>
+    
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email"  placeholder="you@example.com" required>
+    
+        <label for="subject">Topic <span>(optional)</span></label>
+        <input type="text" id="subject" name="subject" value="{$subjectVal}"
+          placeholder="Project inquiry, collaboration, feedback...">
+    
+        <label for="message">Message / Feedback</label>
+        <textarea id="message" name="message" rows="5" placeholder="Write your message or portfolio feedback here eg:The responsiveness of your work is good and the design as well but give emphasis to the user experience..."
+           ></textarea>
+    
+        <div class="actions">
+          <button class="button" type="submit">Send Message ↗</button>
+        </div>
+        <p class="form-note">Protected with CSRF verification &amp; spam filtering.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="index.html">
+      <img class="photo" src="Alex.jpg" alt="AA">Alebel Alem
+    </a>
+    <span>Small projects. Thoughtful interfaces.</span>
+    <div class="footer-links">
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+      <!-- <textarea name="Comment" id="feedback">Please provide your genuine feedback here...</textarea> -->
+    </div>
+  </footer>
+</body>
+
+</html>
